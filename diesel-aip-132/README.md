@@ -4,7 +4,7 @@ Parse Google [AIP-132](https://google.aip.dev/132) `order_by` strings, validate
 them against allowlisted model fields, and compile typed Diesel `ORDER BY`
 clauses.
 
-**Status: pre-1.0 (`0.1.0`).** Both crates share this version. <!-- x-release-please-version -->
+**Status: pre-1.0 (`0.2.0`).** Both crates share this version. <!-- x-release-please-version -->
 The public API may change between minor releases prior to `1.0.0`.
 
 `diesel-aip-132` re-exports `Aip132Order` and `Aip132Jsonb`; applications do not
@@ -17,7 +17,7 @@ omit backend features for parser-only mode:
 
 ```toml
 [dependencies]
-diesel-aip-132 = { version = "=0.1.0", features = ["sqlite"] } # x-release-please-version
+diesel-aip-132 = { version = "=0.2.0", features = ["sqlite"] } # x-release-please-version
 diesel = { version = "2", default-features = false, features = ["sqlite"] }
 ```
 

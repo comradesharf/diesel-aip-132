@@ -21,7 +21,7 @@ diesel = { workspace = true, optional = true, default-features = false }
 diesel-aip-160 = { version = "1.0.0", optional = true, default-features = false }
 libsqlite3-sys = { version = ">=0.38, <0.41", optional = true, features = ["bundled"] }
 serde_json = "1"
-diesel-aip-132-derive = { path = "../diesel-aip-132-derive", version = "0.1.0" }
+diesel-aip-132-derive = { path = "../diesel-aip-132-derive", version = "0.2.0" }
 
 [features]
 default = []

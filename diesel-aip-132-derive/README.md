@@ -3,7 +3,7 @@
 Derive macros for compiling Google [AIP-132](https://google.aip.dev/132)
 `order_by` strings against Diesel models.
 
-**Status: pre-1.0 (`0.1.0`).** Prefer the macros re-exported by <!-- x-release-please-version -->
+**Status: pre-1.0 (`0.2.0`).** Prefer the macros re-exported by <!-- x-release-please-version -->
 [`diesel-aip-132`](../diesel-aip-132), which provides the parser, compiler,
 JSONB extraction, and runtime helpers used by generated code.
 
