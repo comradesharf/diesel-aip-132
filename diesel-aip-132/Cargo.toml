@@ -63,3 +63,19 @@ required-features = ["sqlite-integration", "aip-160-sqlite"]
 [[example]]
 name = "sqlite"
 required-features = ["sqlite"]
+
+[[example]]
+name = "mysql"
+required-features = ["mysql"]
+
+[[example]]
+name = "postgres"
+required-features = ["postgres"]
+
+[[bench]]
+name = "order_compile"
+harness = false
+
+[[bench]]
+name = "order_exec"
+harness = false
