@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["diesel-aip-132", "diesel-aip-132-derive"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/comradesharf/diesel-aip-132"
+keywords = ["diesel", "aip-132", "order-by", "sorting", "sql"]
+
+[workspace.metadata]
+name = "diesel-aip-132"
+
+[workspace.dependencies]
+anyhow = "1"
+diesel = "2"

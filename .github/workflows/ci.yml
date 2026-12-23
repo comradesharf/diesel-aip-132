@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.100.0'
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy and test (no backend)
+        run: |
+          cargo clippy --workspace --locked --all-targets -- -D warnings
+          cargo test --workspace --locked
+      - name: SQLite tests, doctests, clippy, and rustdoc
+        run: |
+          cargo test --workspace --locked --all-targets --features sqlite-integration,aip-160-sqlite
+          cargo test --workspace --locked --doc --features sqlite-integration,aip-160-sqlite
+          cargo clippy --workspace --locked --all-targets --features sqlite-integration,aip-160-sqlite -- -D warnings
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --locked --no-deps --features sqlite-integration,aip-160-sqlite
+          cargo run --locked -p diesel-aip-132 --example sqlite --features sqlite
+      - name: MySQL SQL tests, doctests, clippy, and rustdoc
+        run: |
+          cargo test --workspace --locked --all-targets --features mysql
+          cargo test --workspace --locked --doc --features mysql
+          cargo clippy --workspace --locked --all-targets --features mysql -- -D warnings
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --locked --no-deps --features mysql
+      - name: PostgreSQL SQL tests, doctests, clippy, and rustdoc
+        run: |
+          cargo test --workspace --locked --all-targets --features postgres
+          cargo test --workspace --locked --doc --features postgres
+          cargo clippy --workspace --locked --all-targets --features postgres -- -D warnings
+          RUSTDOCFLAGS="-D warnings" cargo doc --workspace --locked --no-deps --features postgres
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run database integration tests via Docker Compose
+        run: ./scripts/test-integration.sh
+      - name: Tear down Docker Compose services
+        if: always()
+        run: docker compose -f compose.yaml -f compose.test.yaml --profile test down -v

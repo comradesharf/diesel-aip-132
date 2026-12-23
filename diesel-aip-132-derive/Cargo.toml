@@ -1,0 +1,21 @@
+[package]
+name = "diesel-aip-132-derive"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+description = "Derive macros for AIP-132 ordering with Diesel"
+categories = ["database", "development-tools::procedural-macro-helpers"]
+readme = "README.md"
+documentation = "https://docs.rs/diesel-aip-132-derive"
+publish = true
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "3", features = ["full"] }

@@ -1,0 +1,65 @@
+[package]
+name = "diesel-aip-132"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+keywords.workspace = true
+description = "Parse AIP-132 order_by strings and compile typed Diesel ORDER BY clauses"
+categories = ["database", "parser-implementations"]
+readme = "README.md"
+documentation = "https://docs.rs/diesel-aip-132"
+publish = true
+
+[package.metadata.docs.rs]
+features = ["postgres"]
+
+[dependencies]
+anyhow.workspace = true
+diesel = { workspace = true, optional = true, default-features = false }
+diesel-aip-160 = { version = "1.0.0", optional = true, default-features = false }
+libsqlite3-sys = { version = ">=0.38, <0.41", optional = true, features = ["bundled"] }
+serde_json = "1"
+diesel-aip-132-derive = { path = "../diesel-aip-132-derive", version = "0.1.0" }
+
+[features]
+default = []
+sqlite = ["dep:diesel", "diesel/sqlite", "diesel/serde_json"]
+sqlite-integration = ["sqlite", "dep:libsqlite3-sys"]
+mysql = ["dep:diesel", "diesel/mysql_backend", "diesel/serde_json"]
+mysql-integration = ["mysql", "diesel/mysql"]
+postgres = ["dep:diesel", "diesel/postgres_backend", "diesel/serde_json"]
+postgres-integration = ["postgres", "diesel/postgres"]
+aip-160 = ["dep:diesel-aip-160"]
+aip-160-sqlite = ["sqlite", "aip-160", "diesel-aip-160/sqlite"]
+aip-160-mysql = ["mysql", "aip-160", "diesel-aip-160/mysql"]
+aip-160-postgres = ["postgres", "aip-160", "diesel-aip-160/postgres"]
+
+[[test]]
+name = "sqlite"
+required-features = ["sqlite-integration"]
+
+[[test]]
+name = "postgres_sql"
+required-features = ["postgres"]
+
+[[test]]
+name = "postgres_integration"
+required-features = ["postgres-integration"]
+
+[[test]]
+name = "mysql_sql"
+required-features = ["mysql"]
+
+[[test]]
+name = "mysql_integration"
+required-features = ["mysql-integration"]
+
+[[test]]
+name = "aip160_integration"
+required-features = ["sqlite-integration", "aip-160-sqlite"]
+
+[[example]]
+name = "sqlite"
+required-features = ["sqlite"]
